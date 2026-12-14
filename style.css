@@ -183,6 +183,11 @@ h1 em { font-style: italic; }
   h1 { font-size: clamp(44px, 12vw, 64px); }
   .chapo { margin: 16px 0 24px; font-size: 16px; }
   .legende .l-prix { display: none; }
+  .ouverture { padding-bottom: 92px; }
+  .actions .btn { padding: 13px 16px; font-size: 12px; letter-spacing: .12em; }
+  .legende { bottom: 22px; padding-top: 12px; }
+  .l-titre { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52vw; }
+  .puces { gap: 6px; } .puces button { width: 18px; }
   .accrochage { grid-template-columns: 1fr; }
   .oeuvre, .oeuvre.paysage, .oeuvre.portrait, .oeuvre.large, .oeuvre.large + .oeuvre.portrait, .oeuvre.panorama, .oeuvre.carre { grid-column: auto; }
   .trois { grid-template-columns: 1fr; }
