@@ -42,6 +42,23 @@
   puces.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { montrer(+b.dataset.i); lancer(); } });
   defile.addEventListener('click', function (e) { if (e.target.tagName === 'IMG') voir(TOILES[courant]); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(minuteur); else lancer(); });
+  /* La toile prend toute la place libre, sans jamais passer sur le texte ni la legende. */
+  var ouverture = $('.ouverture'), texte = $('.ouverture-texte'), legende = $('.legende');
+  function placer() {
+    var o = ouverture.getBoundingClientRect(), t = texte.getBoundingClientRect(), l = legende.getBoundingClientRect();
+    var etroit = innerWidth <= 900, marge = Math.max(24, (o.width - 1240) / 2), st = ouverture.style;
+    if (etroit) {
+      st.setProperty('--c-haut', '24px'); st.setProperty('--c-gauche', '24px'); st.setProperty('--c-droite', '24px');
+      st.setProperty('--c-bas', Math.round(o.bottom - t.top + 28) + 'px');
+    } else {
+      st.setProperty('--c-haut', '48px'); st.setProperty('--c-droite', Math.round(marge) + 'px');
+      st.setProperty('--c-gauche', Math.round(t.right - o.left + 56) + 'px');
+      st.setProperty('--c-bas', Math.round(o.bottom - l.top + 32) + 'px');
+    }
+  }
+  placer();
+  addEventListener('resize', placer);
+  if (document.fonts) document.fonts.ready.then(placer);
   montrer(0); lancer();
 
   /* ---------- accrochage ---------- */

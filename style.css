@@ -42,8 +42,8 @@ a { color: inherit; }
 .diapo.active { opacity: 1; }
 .diapo .flou { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(46px) saturate(1.15); opacity: .38; transform: scale(1.1); }
 .diapo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,17,16,.92) 0%, rgba(18,17,16,.7) 38%, rgba(18,17,16,.15) 75%); }
-.diapo .cadre { position: absolute; z-index: 1; top: clamp(40px, 6vw, 80px); bottom: clamp(80px, 9vw, 120px); right: max(24px, (100% - 1240px) / 2); width: min(56%, 720px); display: grid; place-items: center; }
-.diapo img { max-width: 100%; max-height: 100%; width: auto; height: auto; box-shadow: 0 30px 70px -20px rgba(0,0,0,.7); cursor: zoom-in; transform: scale(.985); transition: transform 7s ease-out; }
+.diapo .cadre { position: absolute; z-index: 1; top: var(--c-haut, 80px); bottom: var(--c-bas, 120px); left: var(--c-gauche, 50%); right: var(--c-droite, 24px); display: flex; align-items: center; justify-content: center; }
+.diapo img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-width: 0; min-height: 0; object-fit: contain; box-shadow: 0 30px 70px -20px rgba(0,0,0,.7); cursor: zoom-in; transform: scale(.985); transition: transform 7s ease-out; }
 .diapo.active img { transform: scale(1); }
 .ouverture-texte { position: relative; z-index: 2; grid-column: 1; }
 .sur { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: rgba(243,241,236,.72); }
@@ -177,8 +177,7 @@ h1 em { font-style: italic; }
   .menu { display: none; }
   .btn-panier { margin-left: auto; }
   .atelier, .contact { grid-template-columns: 1fr; }
-  .ouverture { grid-template-columns: 1fr; align-items: end; min-height: calc(100svh - 64px); padding-top: 0; }
-  .diapo .cadre { top: 24px; bottom: auto; height: 46%; left: 24px; right: 24px; width: auto; }
+  .ouverture { grid-template-columns: 1fr; align-items: end; min-height: 0; padding-top: clamp(260px, 48svh, 420px); }
   .diapo::after { background: linear-gradient(180deg, rgba(18,17,16,.1) 30%, rgba(18,17,16,.92) 62%); }
   h1 { font-size: clamp(44px, 12vw, 64px); }
   .chapo { margin: 16px 0 24px; font-size: 16px; }
