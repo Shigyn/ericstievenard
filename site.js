@@ -1,6 +1,6 @@
 /* Eric Stievenard — galerie boutique (apercu LocWeb, 2026-12-14)
    Prix : envoyes par Eric sur Messenger. A verifier : violon 350 / rue 280 /
-   cathedrale 250, pont 480, papillon 280 ; eclosion sans prix (sur demande). Titres provisoires.
+   cathedrale 250, pont 480, violons 480, papillon 280 ; eclosion sans prix (sur demande). Titres provisoires.
    Frais de colis : provisoires, Eric doit donner son vrai cout. Paiement non branche. */
 (function () {
   'use strict';
@@ -13,6 +13,7 @@
     { id: 'pont', n: 'Le pont, la ville', d: 'Un grand pont suspendu, la ville en bleu et son reflet dans l’eau. Format panoramique, avec éléments en relief.', prix: 480, img: 'pont', w: 1400, h: 483, format: 'panorama' },
     { id: 'cathedrale', n: 'Clermont, les toits', d: 'Les deux flèches de la cathédrale au-dessus des toits orange de la ville.', prix: 250, img: 'cathedrale', w: 1400, h: 686, format: 'large' },
     { id: 'eclosion', n: 'Éclosion', d: 'Une fleur qui éclate en gris, rose et blanc.', prix: null, img: 'eclosion', w: 577, h: 695, format: 'portrait' },
+    { id: 'violons', n: 'Les violons', d: 'Deux vrais violons et leurs archets sur fond noir, éclaboussés de bleu, de vert et de violet. Toile en relief.', prix: 480, img: 'violons', w: 1400, h: 1103, format: 'paysage' },
     { id: 'papillon', n: 'Le papillon', d: 'Un grand papillon jaune et rose en relief, fait de matières et de pièces assemblées sur fond vert.', prix: 280, img: 'papillon', w: 1400, h: 1385, format: 'carre' }
   ];
 
