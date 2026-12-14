@@ -11,8 +11,8 @@
 <meta property="og:image" content="https://shigyn.github.io/ericstievenard/photos/rue-1400.webp">
 <meta name="theme-color" content="#161616">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ArtGallery","name":"Eric Stiévenard","description":"Toiles originales d'Eric Stiévenard, peintre à Clermont-Ferrand","image":"https://shigyn.github.io/ericstievenard/photos/rue-1400.webp","address":{"@type":"PostalAddress","addressLocality":"Clermont-Ferrand","postalCode":"63000","addressCountry":"FR"},"areaServed":"FR"}
 </script>
@@ -31,19 +31,21 @@
 </header>
 
 <main id="haut">
-  <section class="ouverture">
+  <section class="ouverture" aria-label="Les toiles d'Eric Stiévenard">
+    <div class="defile" aria-live="off"></div>
     <div class="ouverture-texte">
       <p class="sur">Peintre · Clermont-Ferrand</p>
-      <h1>Eric<br>Stiévenard</h1>
-      <p class="chapo">Des toiles originales, peintes à Clermont-Ferrand. La cathédrale de pierre noire, les rues, les passants, les villes qui se reflètent. Chaque toile est une pièce unique.</p>
+      <h1>Eric<br><em>Stiévenard</em></h1>
+      <p class="chapo">Des toiles originales, peintes à la main à Clermont-Ferrand. Chacune est une pièce unique, signée, livrée partout en France.</p>
       <div class="actions">
-        <a class="btn plein" href="#toiles">Voir les toiles</a>
-        <a class="btn" href="#contact">Une question ?</a>
+        <a class="btn clair" href="#toiles">Voir les toiles</a>
+        <a class="btn contour" href="#contact">Une question ?</a>
       </div>
     </div>
-    <figure class="ouverture-toile">
-      <img src="photos/rue-1400.webp" alt="Toile d'Eric Stiévenard : une rue de Clermont-Ferrand menant à la cathédrale, des passants aux foulards rouges" width="1400" height="823">
-    </figure>
+    <div class="legende">
+      <p><span class="l-titre"></span><span class="l-prix"></span></p>
+      <div class="puces" role="tablist" aria-label="Choisir une toile"></div>
+    </div>
   </section>
 
   <section class="mur" id="toiles">
@@ -141,6 +143,6 @@
 
 <div class="toast" role="status" aria-live="polite"></div>
 
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>

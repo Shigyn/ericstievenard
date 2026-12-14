@@ -22,6 +22,28 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
+  /* ---------- ouverture : les toiles defilent ---------- */
+  var defile = $('.defile'), puces = $('.puces'), courant = 0, minuteur;
+  defile.innerHTML = TOILES.map(function (t, i) {
+    return '<div class="diapo' + (i ? '' : ' active') + '" data-i="' + i + '"><div class="flou" style="background-image:url(photos/' + t.img + '-720.webp)"></div>' +
+      '<div class="cadre"><img src="photos/' + t.img + '-1400.webp" alt="' + esc(t.n) + ', toile d\'Eric Stiévenard"' + (i ? ' loading="lazy"' : '') + ' width="' + t.w + '" height="' + t.h + '"></div></div>';
+  }).join('');
+  puces.innerHTML = TOILES.map(function (t, i) { return '<button type="button" role="tab" aria-selected="' + !i + '" aria-label="' + esc(t.n) + '" data-i="' + i + '"></button>'; }).join('');
+  function montrer(i) {
+    courant = (i + TOILES.length) % TOILES.length;
+    $$('.diapo', defile).forEach(function (d, k) { d.classList.toggle('active', k === courant); });
+    $$('button', puces).forEach(function (b, k) { b.setAttribute('aria-selected', String(k === courant)); });
+    var t = TOILES[courant];
+    $('.l-titre').textContent = t.n;
+    $('.l-prix').textContent = t.prix ? euros(t.prix) + ' · pièce unique' : 'Pièce unique';
+  }
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lancer() { clearInterval(minuteur); if (!calme) minuteur = setInterval(function () { montrer(courant + 1); }, 5500); }
+  puces.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { montrer(+b.dataset.i); lancer(); } });
+  defile.addEventListener('click', function (e) { if (e.target.tagName === 'IMG') voir(TOILES[courant]); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(minuteur); else lancer(); });
+  montrer(0); lancer();
+
   /* ---------- accrochage ---------- */
   var mur = $('#accrochage');
   mur.innerHTML = TOILES.map(function (t) {
