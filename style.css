@@ -54,6 +54,9 @@ h1 { font-size: clamp(54px, 8.4vw, 124px); font-weight: 800; letter-spacing: -.0
 .oeuvre.portrait { grid-column: span 5; }
 .oeuvre.large { grid-column: 1 / span 8; }
 .oeuvre.large + .oeuvre.portrait { grid-column: span 4; }
+.oeuvre.panorama { grid-column: 1 / -1; }
+.oeuvre.panorama .cartel { max-width: 40em; }
+.oeuvre.carre { grid-column: 4 / span 6; }
 .toile { padding: 0; border: 0; background: none; cursor: zoom-in; box-shadow: 0 2px 3px rgba(0, 0, 0, .1), 0 22px 44px -20px rgba(0, 0, 0, .45); transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
 .toile:hover { transform: translateY(-4px); box-shadow: 0 3px 5px rgba(0, 0, 0, .1), 0 34px 60px -22px rgba(0, 0, 0, .5); }
 .toile img { width: 100%; }
@@ -154,7 +157,7 @@ h1 { font-size: clamp(54px, 8.4vw, 124px); font-weight: 800; letter-spacing: -.0
   .ouverture, .atelier, .contact { grid-template-columns: 1fr; }
   .ouverture-toile { order: -1; }
   .accrochage { grid-template-columns: 1fr; }
-  .oeuvre, .oeuvre.paysage, .oeuvre.portrait, .oeuvre.large, .oeuvre.large + .oeuvre.portrait { grid-column: auto; }
+  .oeuvre, .oeuvre.paysage, .oeuvre.portrait, .oeuvre.large, .oeuvre.large + .oeuvre.portrait, .oeuvre.panorama, .oeuvre.carre { grid-column: auto; }
   .trois { grid-template-columns: 1fr; }
   .trois > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--trait); margin-top: 20px; }
 }
